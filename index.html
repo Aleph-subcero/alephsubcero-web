@@ -265,6 +265,22 @@ footer .logo{height:30px}
 .legal ul{padding-left:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg)}
+/* Por qué → cómo → qué */
+.golden{padding-block:96px}
+.golden-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+@media (max-width:860px){.golden-grid{grid-template-columns:1fr;gap:32px}.golden-fig{max-width:300px;width:100%;margin:0 auto}}
+.golden-fig svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 20px 50px rgba(224,116,90,.18))}
+.gsteps{display:grid;border-top:1px solid rgba(255,255,255,.14)}
+.gstep{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding-block:22px;border-bottom:1px solid rgba(255,255,255,.14)}
+.gstep b{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#E0745A;padding-top:4px}
+.gstep p{color:var(--night-muted);margin:0}
+.gapps{display:grid;gap:10px;margin-top:12px}
+.gapps a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--night-muted);transition:transform .15s}
+.gapps a:hover{transform:translateX(4px)}
+.gapps strong{color:var(--night-fg)}
+.gapps .applogo.sm{width:40px;height:40px;flex:none}
+.gapps .applogo.sm:not(.round){border-radius:10px}
+@media (max-width:560px){.gstep{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body>
@@ -296,6 +312,41 @@ body{margin:0;background:var(--bg)}
     <div class="grid2">
       <a class="pain gly" href="#tres-gly"><img class="applogo sm" src="img/logo-3gly.webp" alt="3Gly" width="56" height="56"><q>Ya sé lo que tengo que hacer. Lo difícil es seguir haciéndolo cuando no tengo ganas.</q><small>Para quien tiene la meta de bajar los triglicéridos y quiere que esta vez sí se sostenga.</small><span class="go">Conoce 3Gly →</span></a>
       <a class="pain aby" href="#aby2"><img class="applogo sm round" src="img/logo-aby2.webp" alt="Aby2" width="56" height="56"><q>Cuido a mi mamá y siento que todo cae sobre mí: las medicinas, las citas y avisarle a todos.</q><small>Para quien cuida a un adulto mayor, a un bebé o a cualquier persona que depende de su cuidado.</small><span class="go">Conoce Aby2 →</span></a>
+    </div>
+  </div></section>
+
+  <section class="night golden" aria-labelledby="pq-title"><div class="wrap golden-grid">
+    <div class="golden-fig" aria-hidden="true">
+      <svg viewBox="0 0 400 370">
+        <defs>
+          <linearGradient id="gq1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FB3C8" stop-opacity=".30"/><stop offset="1" stop-color="#1B2230" stop-opacity=".25"/></linearGradient>
+          <linearGradient id="gq2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E4DE" stop-opacity=".38"/><stop offset="1" stop-color="#3A3F48" stop-opacity=".2"/></linearGradient>
+          <linearGradient id="gq3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0A08B"/><stop offset="1" stop-color="#B5452F"/></linearGradient>
+        </defs>
+        <polygon points="200,14 388,340 12,340" fill="url(#gq1)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+        <path d="M200 14 L200 340 M106 177 L294 177 M12 340 L200 177 L388 340" stroke="rgba(255,255,255,.10)" fill="none"/>
+        <polygon points="200,104 320,312 80,312" fill="url(#gq2)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+        <path d="M200 104 L200 312 M140 208 L260 208" stroke="rgba(255,255,255,.14)" fill="none"/>
+        <polygon points="200,186 250,274 150,274" fill="url(#gq3)" stroke="#F6C2B4" stroke-width="1.5"/>
+        <path d="M200 186 L200 274" stroke="rgba(255,255,255,.35)"/>
+        <text x="200" y="294" text-anchor="middle" fill="#F3F1EE" font-family="Manrope,sans-serif" font-weight="800" font-size="13" letter-spacing="2">POR QUÉ</text>
+        <text x="200" y="330" text-anchor="middle" fill="#D6D2CC" font-family="Manrope,sans-serif" font-weight="700" font-size="13" letter-spacing="2">CÓMO</text>
+        <text x="200" y="364" text-anchor="middle" fill="#A9ADB3" font-family="Manrope,sans-serif" font-weight="700" font-size="13" letter-spacing="2">QUÉ</text>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow" style="color:#E0745A">Por qué hacemos esto</p>
+      <h2 id="pq-title">Cuidarte no debería sentirse como una carga.</h2>
+      <p class="lead" style="max-width:46ch">Creemos que quien decide cuidarse merece compañía y sentir que lleva el control. Lo mismo quien cuida a otra persona. No eres un paciente más: eres quien toma las decisiones.</p>
+      <div class="gsteps">
+        <div class="gstep"><b>Cómo</b><div><h3>Simple, ordenado y agradable.</h3><p>Diseño claro, un sonido cálido y una vibración suave cuando lo logras. Así lo pesado se vuelve un hábito de todos los días.</p></div></div>
+        <div class="gstep"><b>Qué</b><div><h3>Apps que te acompañan a cuidar tu salud y la de los tuyos.</h3>
+          <div class="gapps">
+            <a href="#tres-gly"><img class="applogo sm" src="img/logo-3gly.webp" alt="" width="40" height="40"><span><strong>3Gly</strong> para quien tiene la meta de bajar los triglicéridos.</span></a>
+            <a href="#aby2"><img class="applogo sm round" src="img/logo-aby2.webp" alt="" width="40" height="40"><span><strong>Aby2</strong> para quien cuida a un adulto mayor, a un bebé o a cualquier persona que depende de su cuidado.</span></a>
+          </div>
+        </div></div>
+      </div>
     </div>
   </div></section>
 
