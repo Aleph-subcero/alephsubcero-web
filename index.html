@@ -367,6 +367,25 @@ body{margin:0;background:var(--bg)}
 #ancla .fb.good{background:rgba(28,158,110,.14);border-color:rgba(28,158,110,.5);color:#DDEFE7}
 #ancla [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){#ancla .chip,#ancla .steps i{transition:none}#ancla .chip:hover{transform:none}}
+/* ===== Cuestionarios: pestañas y opciones que se encienden ===== */
+.tabs button{display:inline-flex;align-items:center;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,color .3s,background-color .3s}
+.tabs .tablogo{transition:transform .4s cubic-bezier(.3,1.6,.4,1)}
+.tabs button:hover,.tabs button:focus-visible{transform:translateY(-2px);color:var(--ink);box-shadow:0 0 0 2px var(--tc,#B5452F),0 0 0 6px color-mix(in srgb,var(--tc,#B5452F) 22%,transparent)}
+.tabs button:hover .tablogo,.tabs button:focus-visible .tablogo{transform:scale(1.15) rotate(-4deg)}
+.tabs button[data-q="general"]{--tc:#B5452F}
+.tabs button[data-q="gly"],#t-gly{--tc:#1C9E6E}
+.tabs button[data-q="aby"],#t-aby{--tc:#D7897F}
+.tabs button[aria-selected="true"]{box-shadow:0 0 0 1.5px var(--tc,#B5452F),0 1px 3px rgba(0,0,0,.08)}
+.opt{--qc:var(--accent);transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,border-color .3s,background-color .3s}
+main:has(#quizTabs [data-q="gly"][aria-selected="true"]) .quiz,body:has(#quizTabs [data-q="gly"][aria-selected="true"]) .quiz{--qc:#1C9E6E}
+body:has(#quizTabs [data-q="aby"][aria-selected="true"]) .quiz{--qc:#D7897F}
+.quiz .opt{--qc:inherit}
+.quiz{--qc:var(--accent)}
+.quiz .opt:hover,.quiz .opt:focus-visible{transform:translateY(-3px);border-color:var(--qc);box-shadow:0 0 0 4px color-mix(in srgb,var(--qc) 20%,transparent),0 12px 24px -12px color-mix(in srgb,var(--qc) 70%,transparent)}
+.quiz .opt[aria-pressed="true"]{border-color:var(--qc);background:color-mix(in srgb,var(--qc) 12%,var(--bg));box-shadow:0 0 0 3px color-mix(in srgb,var(--qc) 25%,transparent)}
+.quiz .btn:hover,.quiz .btn:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--qc) 25%,transparent),0 12px 26px -8px color-mix(in srgb,var(--qc) 65%,transparent)}
+#quizTabs .tablogo{width:26px;height:26px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.tabs button:hover,.quiz .opt:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -690,7 +709,7 @@ body{margin:0;background:var(--bg)}
     <p class="eyebrow">Cuestionario</p>
     <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Cuéntanos de ti. Te decimos cómo podemos ayudarte.</h1>
     <p class="sub" style="margin-bottom:28px">Elige un cuestionario. Toma 2 minutos y al final te damos un resultado hecho para ti.</p>
-    <div class="tabs" role="tablist" id="quizTabs"><button role="tab" data-q="general" aria-selected="true">General</button><button role="tab" data-q="gly" aria-selected="false">3Gly</button><button role="tab" data-q="aby" aria-selected="false">Aby2</button></div>
+    <div class="tabs" role="tablist" id="quizTabs"><button role="tab" data-q="general" aria-selected="true"><svg class="tablogo" viewBox="50 52 120 116" aria-hidden="true" style="background:#FAF8F5;outline:1.5px solid #E4DDD5"><polygon points="57.92,60.40 92.64,60.40 162.08,159.60 127.36,159.60" fill="#B5452F"/><path d="M127.36,60.40 L162.08,60.40 C157.12,75.28 143.48,90.16 126.12,97.60 C134.80,85.20 134.80,72.80 127.36,60.40 Z" fill="#B5452F"/><path d="M92.64,159.60 L57.92,159.60 C62.88,144.72 76.52,129.84 93.88,122.40 C85.20,134.80 85.20,147.20 92.64,159.60 Z" fill="#B5452F"/></svg>General</button><button role="tab" data-q="gly" aria-selected="false"><img class="tablogo" src="img/logo-3gly.webp" alt="">3Gly</button><button role="tab" data-q="aby" aria-selected="false"><img class="tablogo round" src="img/logo-aby2.webp" alt="">Aby2</button></div>
     <div class="quiz" id="quiz" aria-live="polite"></div>
     <p class="note">Tus respuestas se quedan en tu pantalla. No las guardamos.</p>
   </div></section>
