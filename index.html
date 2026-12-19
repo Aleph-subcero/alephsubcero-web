@@ -265,6 +265,108 @@ footer .logo{height:30px}
 .legal ul{padding-left:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg)}
+/* ===== tarjetas de apps que "brotan" al pasar el cursor ===== */
+.pain,.selftest{position:relative;isolation:isolate;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease,border-color .4s}
+.pain>*,.selftest>*{position:relative;z-index:2}
+.pain::before,.pain::after,.selftest::before,.selftest::after{content:"";position:absolute;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.pain .applogo{transition:transform .6s cubic-bezier(.3,1.6,.4,1)}
+.pain .go,.selftest .go{transition:letter-spacing .4s,color .4s,transform .4s}
+.pain:hover,.pain:focus-visible,.selftest:hover,.selftest:focus-visible{transform:translateY(-10px) scale(1.025)}
+.pain:hover .applogo,.pain:focus-visible .applogo{transform:scale(1.12) rotate(-4deg)}
+.pain:hover .go,.pain:focus-visible .go,.selftest:hover .go,.selftest:focus-visible .go{transform:translateX(6px)}
+
+/* 3Gly: brillo jade, como energía que se enciende */
+:is(.pain,.selftest).gly{box-shadow:0 0 0 1px rgba(28,158,110,.25)}
+:is(.pain,.selftest).gly::before{inset:-20%;background:radial-gradient(60% 50% at 80% 110%,rgba(28,158,110,.55),transparent 70%),radial-gradient(22% 18% at 88% 12%,rgba(214,160,23,.35),transparent 70%)}
+:is(.pain,.selftest).gly:hover,:is(.pain,.selftest).gly:focus-visible{box-shadow:0 0 0 2px #1C9E6E,0 0 0 7px rgba(28,158,110,.22),0 26px 60px -12px rgba(28,158,110,.55)}
+:is(.pain,.selftest).gly:hover::before,:is(.pain,.selftest).gly:focus-visible::before{opacity:1}
+:is(.pain,.selftest).gly:hover .go,:is(.pain,.selftest).gly:focus-visible .go{color:#3FD69A}
+
+/* Aby2: un respiro paradisiaco — cielo al atardecer, sol y laguna */
+:is(.pain,.selftest).aby{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease,border-color .4s}
+:is(.pain,.selftest).aby::before{inset:0;background:
+  radial-gradient(circle at 84% 16%,#FFE3A8 0 34px,rgba(249,185,92,.55) 35px,rgba(249,185,92,0) 120px),
+  linear-gradient(180deg,#FFD9C9 0%,#FFEBDD 45%,#FFF6EC 70%,#E3F2EA 100%)}
+:is(.pain,.selftest).aby::after{left:-50%;right:-50%;bottom:-6px;height:96px;transform:translateY(60px);
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q50 10 100 30 T200 30 T300 30 T400 30 V60 H0Z' fill='%2396C7B3' fill-opacity='.55'/%3E%3C/svg%3E") 0 100%/400px 56px repeat-x,
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 Q50 52 100 34 T200 34 T300 34 T400 34 V60 H0Z' fill='%236398A9' fill-opacity='.30'/%3E%3C/svg%3E") 0 100%/320px 44px repeat-x}
+:is(.pain,.selftest).aby:hover,:is(.pain,.selftest).aby:focus-visible{border-color:transparent;box-shadow:0 0 0 2px #D7897F,0 0 0 8px rgba(249,185,92,.30),0 0 0 14px rgba(150,199,179,.18),0 34px 70px -14px rgba(99,152,169,.50)}
+:is(.pain,.selftest).aby:hover::before,:is(.pain,.selftest).aby:focus-visible::before{opacity:1}
+:is(.pain,.selftest).aby:hover::after,:is(.pain,.selftest).aby:focus-visible::after{opacity:1;transform:translateY(0);animation:olas 7s linear infinite}
+:is(.pain,.selftest).aby:hover .go,:is(.pain,.selftest).aby:focus-visible .go{color:#1E4652}
+:is(.pain,.selftest).aby:hover .applogo,:is(.pain,.selftest).aby:focus-visible .applogo{animation:flotar 3.2s ease-in-out infinite}
+@keyframes olas{to{background-position:400px 100%,-320px 100%}}
+@keyframes flotar{0%,100%{transform:scale(1.12) translateY(0) rotate(-3deg)}50%{transform:scale(1.12) translateY(-8px) rotate(3deg)}}
+/* Aves lejanas que cruzan el cielo de Aby2 */
+.pain.aby .aves{position:absolute;z-index:1;top:22px;right:110px;width:64px;height:24px;opacity:0;pointer-events:none;transition:opacity .6s;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24' fill='none' stroke='%2324343A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 12q5-6 10 0q5-6 10 0'/%3E%3Cpath d='M34 6q4-5 8 0q4-5 8 0'/%3E%3Cpath d='M44 18q3-4 6 0q3-4 6 0'/%3E%3C/svg%3E") center/contain no-repeat}
+.pain.aby:hover .aves,.pain.aby:focus-visible .aves{opacity:.55;animation:volar 6s ease-in-out infinite}
+@keyframes volar{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,-6px)}}
+@media (prefers-reduced-motion:reduce){
+ .pain,.selftest,.pain::after,.selftest::after{transition:opacity .3s,box-shadow .3s}
+ .pain:hover,.pain:focus-visible,.selftest:hover,.selftest:focus-visible{transform:none}
+ :is(.pain,.selftest).aby:hover::after,:is(.pain,.selftest).aby:hover .applogo,.pain.aby:hover .aves{animation:none}
+}
+/* ===== precios que se alzan y se encienden ===== */
+.gly-page{position:relative;isolation:isolate;clip-path:inset(0);background:#0B1F3C}
+.gly-page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(11,31,60,.45),rgba(11,31,60,.2) 50%,rgba(11,31,60,.55)),url("img/facetas-3gly.svg") center/cover no-repeat}
+.gly-page .card,.gly-page .plan{background:rgba(11,31,60,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gly-page .plan.best{background:linear-gradient(160deg,rgba(15,74,58,.9),rgba(11,31,60,.9) 75%)}
+.price .plan{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s}
+.price .plan:hover,.price .plan:focus-within{transform:translateY(-10px)}
+.price .plan.best:hover,.price .plan.best:focus-within{transform:scale(1.05) translateY(-10px)}
+.gly-page .price .plan:hover,.gly-page .price .plan:focus-within{border-color:#1C9E6E;box-shadow:0 0 0 1px #1C9E6E,0 0 0 6px rgba(28,158,110,.2),0 28px 60px -14px rgba(28,158,110,.55)}
+.aby-page .price .plan:hover,.aby-page .price .plan:focus-within{border-color:#D7897F;box-shadow:0 0 0 1px #D7897F,0 0 0 7px rgba(249,185,92,.28),0 0 0 13px rgba(150,199,179,.18),0 30px 60px -14px rgba(99,152,169,.45)}
+.btn{transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,background-color .3s,border-color .3s,color .3s}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px)}
+.gly-page .btn:hover,.gly-page .btn:focus-visible{border-color:#3FD69A;color:#fff;box-shadow:0 0 0 4px rgba(28,158,110,.25),0 12px 26px -8px rgba(28,158,110,.7)}
+.gly-page .btn.solid:hover,.gly-page .btn.solid:focus-visible{background:#1C9E6E;border-color:#3FD69A}
+.aby-page .btn:hover,.aby-page .btn:focus-visible{border-color:#D7897F;box-shadow:0 0 0 4px rgba(249,185,92,.35),0 12px 26px -8px rgba(215,137,127,.65)}
+.aby-page .btn.solid:hover,.aby-page .btn.solid:focus-visible{box-shadow:0 0 0 4px rgba(150,199,179,.45),0 14px 30px -8px rgba(215,137,127,.7)}
+@media (max-width:700px){.price .plan.best:hover,.price .plan.best:focus-within{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.price .plan:hover,.price .plan:focus-within,.btn:hover,.btn:focus-visible{transform:none}.price .plan.best:hover{transform:scale(1.05)}}
+/* ===== Encuentra tu ancla ===== */
+.anchor .btn.find{justify-self:start;margin-top:10px;background:#0B1F3C;border-color:#0B1F3C;color:#F5F1E8}
+.anchor .btn.find:hover,.anchor .btn.find:focus-visible{background:#1C9E6E;border-color:#1C9E6E;color:#fff;box-shadow:0 0 0 4px rgba(28,158,110,.25),0 12px 26px -8px rgba(28,158,110,.7)}
+#ancla{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:0;border-radius:28px;color:#F5F1E8;background:#0B1F3C url("img/facetas-3gly.svg") center/cover;box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:auto}
+#ancla::backdrop{background:rgba(5,12,24,.72);backdrop-filter:blur(4px)}
+#ancla .in{background:linear-gradient(180deg,rgba(11,31,60,.78),rgba(11,31,60,.92));padding:clamp(22px,5vw,44px);display:grid;gap:18px;min-height:100%}
+#ancla .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ancla .steps{display:flex;gap:6px;flex:1}
+#ancla .steps i{height:6px;flex:1;border-radius:9px;background:rgba(245,241,232,.18);transition:background .4s}
+#ancla .steps i.on{background:#1C9E6E}
+#ancla .x{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(245,241,232,.35);background:none;color:inherit;font:inherit;font-size:22px;cursor:pointer;flex:none}
+#ancla .k{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:#5FD3A5}
+#ancla h2{margin:0;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;letter-spacing:-.02em}
+#ancla p{margin:0;color:#C9D3E0;max-width:60ch}
+#ancla p strong{color:#F5F1E8}
+#ancla label{display:grid;gap:8px;font-weight:700}
+#ancla input,#ancla textarea{background:rgba(5,14,30,.6);border:1.5px solid rgba(245,241,232,.22);color:#F5F1E8;border-radius:14px;font-size:16px}
+#ancla input:focus,#ancla textarea:focus{outline:none;border-color:#1C9E6E;box-shadow:0 0 0 4px rgba(28,158,110,.25)}
+#ancla .tip{background:rgba(28,158,110,.14);border:1px solid rgba(28,158,110,.45);border-radius:16px;padding:14px 16px;font-size:.95rem;color:#DDEFE7}
+#ancla .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+#ancla .chip{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(245,241,232,.22);background:rgba(5,14,30,.45);color:inherit;font:inherit;cursor:pointer;transition:border-color .3s,transform .3s,box-shadow .3s}
+#ancla .chip b{font-size:1.05rem}#ancla .chip small{color:#B2BBCA;font-size:.85rem;line-height:1.35}
+#ancla .chip:hover,#ancla .chip[aria-pressed="true"]{border-color:#1C9E6E;transform:translateY(-3px);box-shadow:0 0 0 4px rgba(28,158,110,.2)}
+#ancla .ex{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#ancla .ex li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.95rem;color:#C9D3E0}
+#ancla .ex .no{color:#F2A08B;font-weight:800}#ancla .ex .si{color:#5FD3A5;font-weight:800}
+#ancla .checks{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:.92rem}
+#ancla .checks li{color:#8E99AB}#ancla .checks li.ok{color:#5FD3A5}
+#ancla .checks li::before{content:"○ ";}#ancla .checks li.ok::before{content:"● "}
+#ancla .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+#ancla .btn{color:#F5F1E8}#ancla .btn.solid{background:#1C9E6E;border-color:#1C9E6E;color:#fff}
+#ancla .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+#ancla .card-ancla{position:relative;overflow:hidden;border-radius:22px;padding:28px;background:linear-gradient(150deg,#0F4A3A,#0B1F3C 70%);border:2px solid #1C9E6E;box-shadow:0 0 0 6px rgba(28,158,110,.18),0 24px 60px -16px rgba(28,158,110,.6);display:grid;gap:10px}
+#ancla .card-ancla small{font-weight:800;letter-spacing:.14em;color:#5FD3A5;font-size:.75rem}
+#ancla .card-ancla .a{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:#F5F1E8;white-space:pre-line}
+#ancla .card-ancla .w{color:#C9D3E0;font-size:.95rem}
+#ancla .opts{display:grid;gap:10px}
+#ancla .fb{border-radius:16px;padding:14px 16px;background:rgba(214,160,23,.14);border:1px solid rgba(214,160,23,.5);color:#F3E2B3}
+#ancla .fb.good{background:rgba(28,158,110,.14);border-color:rgba(28,158,110,.5);color:#DDEFE7}
+#ancla [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#ancla .chip,#ancla .steps i{transition:none}#ancla .chip:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -295,7 +397,7 @@ body{margin:0;background:var(--bg)}
     <p class="sub" style="margin-bottom:36px">Elige la frase que más se parece a tu día. Detrás de cada una hay una app pensada para quitarte ese peso.</p>
     <div class="grid2">
       <a class="pain gly" href="#tres-gly"><img class="applogo sm" src="img/logo-3gly.webp" alt="3Gly" width="56" height="56"><q>Ya sé lo que tengo que hacer. Lo difícil es seguir haciéndolo cuando no tengo ganas.</q><small>Para quien tiene la meta de bajar los triglicéridos y quiere que esta vez sí se sostenga.</small><span class="go">Conoce 3Gly →</span></a>
-      <a class="pain aby" href="#aby2"><img class="applogo sm round" src="img/logo-aby2.webp" alt="Aby2" width="56" height="56"><q>Cuido a mi mamá y siento que todo cae sobre mí: las medicinas, las citas y avisarle a todos.</q><small>Para quien cuida a un adulto mayor, a un bebé o a cualquier persona que depende de su cuidado.</small><span class="go">Conoce Aby2 →</span></a>
+      <a class="pain aby" href="#aby2"><span class="aves" aria-hidden="true"></span><img class="applogo sm round" src="img/logo-aby2.webp" alt="Aby2" width="56" height="56"><q>Cuido a mi mamá y siento que todo cae sobre mí: las medicinas, las citas y avisarle a todos.</q><small>Para quien cuida a un adulto mayor, a un bebé o a cualquier persona que depende de su cuidado.</small><span class="go">Conoce Aby2 →</span></a>
     </div>
   </div></section>
 
@@ -352,6 +454,7 @@ body{margin:0;background:var(--bg)}
       <span class="tag">TU ANCLA</span>
       <q>Tu porqué es lo que te levanta los días en que no tienes ganas.</q>
       <p style="margin:0;max-width:60ch">El ancla es el corazón de 3Gly: una frase, una persona, una canción. Lo eliges tú y la app te lo recuerda justo cuando más lo necesitas. Con un porqué fuerte, sostener tus hábitos deja de depender de la fuerza de voluntad.</p>
+      <button class="btn find" type="button" data-open-ancla>Encuentra tu ancla →</button>
       </div>
     </div>
   </div></section>
@@ -655,7 +758,7 @@ gly:[
  {q:'¿Qué te cuesta más sostener?',t:'many',o:['Comer mejor','Moverme','Tomar agua','Dejar el alcohol']},
  {q:'¿Cuántas veces lo has intentado antes?',t:'one',o:['Es la primera vez','2 o 3 veces','Muchas veces, siempre lo dejo']},
  {q:'¿Cuándo se te complica más?',t:'one',o:['Entre semana','Los fines de semana','En reuniones y fiestas','Cuando tengo estrés']},
- {q:'Define tu ancla: eso que te devuelve tu porqué en tu peor día.',t:'text',p:'Ej. "Hey Jude" de los Beatles',h:'Puede ser una frase, una canción, una persona o una pulsera.'},
+ {q:'Define tu ancla: eso que te regresa a tu porqué en tu peor día.',t:'text',p:'Ej. Bailar en la boda de Sofía sin tener que sentarme',h:'Piensa en tu respuesta de por qué lo quieres lograr y hazla concreta: un nombre, un lugar, un momento. Puede ser una frase, una persona, una canción o un objeto. Si te apretó tantito el pecho al escribirla, es tu ancla.'},
  {q:'¿Cómo quieres celebrar tus logros?',t:'many',o:['Ver mi avance llenarse de color','Sentir una vibración','Escuchar un sonido corto','Leer una frase de ánimo']}
 ],
 aby:[
@@ -733,5 +836,140 @@ addEventListener('hashchange',qh);qh();
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cfa44d3fb537472ea4c6f6428bfaf198"}'></script><!-- End Cloudflare Web Analytics -->
+<dialog id="ancla" aria-labelledby="ancla-t">
+<form class="in" method="dialog" id="ancla-f" novalidate>
+  <div class="top"><div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+
+  <section data-step="0" style="padding:0;display:grid;gap:16px">
+    <span class="k">ENCUENTRA TU ANCLA · 3 MINUTOS</span>
+    <h2 id="ancla-t">Hay días en que no vas a tener ganas. Para esos días es tu ancla.</h2>
+    <p>La fuerza de voluntad se acaba; tu porqué, no. Tu ancla es <strong>eso que te regresa a tu porqué en tu peor día</strong>: una frase, una persona, una canción o un objeto. Vamos a encontrarla juntos, paso a paso. No hay respuestas buenas ni malas, solo la tuya.</p>
+    <div class="tip">Piensa en un jueves pesado: llegaste cansado, hay pizza en la mesa y nadie te ve. Lo que vamos a escribir es lo que te gustaría escuchar en ese momento.</div>
+  </section>
+
+  <section data-step="1" hidden style="padding:0;display:grid;gap:16px">
+    <span class="k">PASO 1 · TU PORQUÉ, EN 3 CAPAS</span>
+    <h2>Pregúntate “¿por qué?” tres veces.</h2>
+    <p>La primera respuesta casi siempre es la de cajón. La tercera es la que de verdad te mueve. Así como un triglicérido son 3 cadenas unidas a una base, tu porqué se arma en 3 capas.</p>
+    <label for="w1">¿Por qué quieres bajar tus triglicéridos?<input id="w1" maxlength="120" placeholder="Ej. Porque me lo pidió el doctor"></label>
+    <label for="w2">¿Y por qué eso es importante para ti?<input id="w2" maxlength="120" placeholder="Ej. Porque quiero tener energía y sentirme bien"></label>
+    <label for="w3">¿Y por qué eso te importa tanto?<input id="w3" maxlength="140" placeholder="Ej. Porque quiero correr detrás de mi nieta sin cansarme"></label>
+    <div class="tip">Si la tercera respuesta te apretó tantito el pecho, vas muy bien. Ese es tu porqué de verdad.</div>
+  </section>
+
+  <section data-step="2" hidden style="padding:0;display:grid;gap:16px">
+    <span class="k">PASO 2 · ELIGE SU FORMA</span>
+    <h2>¿Cómo quieres que te llegue tu porqué?</h2>
+    <p>Elige lo que más rápido te haga sentir algo. La app te lo va a mostrar justo cuando más lo necesites.</p>
+    <div class="chips" role="group" aria-label="Forma de tu ancla">
+      <button type="button" class="chip" data-kind="frase" aria-pressed="false"><b>Una frase</b><small>Algo que te dirías a ti mismo. Corta y en tus palabras.</small></button>
+      <button type="button" class="chip" data-kind="persona" aria-pressed="false"><b>Una persona</b><small>Alguien por quien lo haces: tu hija, tu pareja, tu yo de 70 años.</small></button>
+      <button type="button" class="chip" data-kind="cancion" aria-pressed="false"><b>Una canción</b><small>La que te prende en 3 segundos.</small></button>
+      <button type="button" class="chip" data-kind="objeto" aria-pressed="false"><b>Un objeto</b><small>Una pulsera, una foto, algo que puedas ver o tocar.</small></button>
+    </div>
+  </section>
+
+  <section data-step="3" hidden style="padding:0;display:grid;gap:16px">
+    <span class="k">PASO 3 · ESCRÍBELA</span>
+    <h2 id="s3t">Escribe tu ancla.</h2>
+    <p id="s3p">Usa lo que respondiste en el paso 1. Hazla concreta: mientras más la puedas ver en tu cabeza, más fuerte te jala.</p>
+    <ul class="ex" aria-label="Ejemplos">
+      <li><span class="no">Débil</span><span id="exn">“Quiero estar sano.”</span></li>
+      <li><span class="si">Fuerte</span><span id="exs">“Quiero bailar en la boda de Sofía sin tener que sentarme.”</span></li>
+    </ul>
+    <label for="a1">Tu ancla<textarea id="a1" rows="3" maxlength="140" placeholder="Escríbela como te la dirías a ti mismo"></textarea></label>
+    <ul class="checks" aria-live="polite">
+      <li id="c1">Tiene algo concreto que puedes imaginar (un nombre, un lugar, un momento)</li>
+      <li id="c2">Es corta: se lee en un respiro (menos de 140 letras)</li>
+      <li id="c3">Habla de ti y de lo que quieres, no de lo que te da miedo</li>
+    </ul>
+    <div class="tip" id="s3tip">Tip: escríbela en presente o como una promesa. “Lo hago por…” pega más que “Debería…”.</div>
+  </section>
+
+  <section data-step="4" hidden style="padding:0;display:grid;gap:16px">
+    <span class="k">PASO 4 · LA PRUEBA DEL MAL DÍA</span>
+    <h2>Léela como si hoy fuera ese jueves pesado.</h2>
+    <div class="card-ancla" aria-live="polite"><small>TU ANCLA</small><p class="a" id="out-a"></p><p class="w" id="out-w"></p></div>
+    <p>¿Qué sentiste al leerla?</p>
+    <div class="opts" role="group" aria-label="Qué sentiste">
+      <button type="button" class="chip" data-feel="si" aria-pressed="false"><b>Me movió algo</b><small>Me dieron ganas de seguir.</small></button>
+      <button type="button" class="chip" data-feel="medio" aria-pressed="false"><b>Más o menos</b><small>Está bien, pero no me prende.</small></button>
+      <button type="button" class="chip" data-feel="no" aria-pressed="false"><b>Nada todavía</b><small>Siento que le falta algo.</small></button>
+    </div>
+    <div class="fb" id="fb" hidden></div>
+    <div class="nav" id="fin" hidden>
+      <button class="btn" type="button" id="copy">Copiar mi ancla</button>
+      <a class="btn solid" href="#tres-gly/descargar" data-close>Llévala a 3Gly: 7 días gratis</a>
+    </div>
+  </section>
+
+  <div class="nav" id="nav">
+    <button class="btn" type="button" id="back" hidden>Atrás</button>
+    <button class="btn solid" type="button" id="next" style="margin-left:auto">Empezar</button>
+  </div>
+</form>
+</dialog>
+<script>
+{
+const d=document.getElementById('ancla');
+if(d){
+const $=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
+let step=0,kind='',feel='';
+const EX={
+ frase:['“Quiero estar sano.”','“Lo hago para bailar en la boda de Sofía sin tener que sentarme.”','Escribe tu frase.','Una frase corta, en tus palabras, como si te la dijera la persona que más te quiere.'],
+ persona:['“Mi familia.”','“Mateo, que quiere que lo lleve a nadar cada sábado.”','¿Por quién lo haces?','Ponle nombre y un momento con esa persona. No “mis hijos”: “Ana y Leo esperándome en la meta de su carrera”.'],
+ cancion:['“Música alegre.”','“‘Hey Jude’, la que cantábamos en el coche con mi papá.”','¿Qué canción te prende?','Escribe la canción y por qué es tuya. La historia detrás es lo que la vuelve ancla.'],
+ objeto:['“Una pulsera.”','“La pulsera roja que me regaló mi hija: cada vez que la veo, elijo agua.”','¿Qué objeto vas a ver o tocar?','Algo que traigas contigo, y la promesa que te recuerda al verlo.']
+};
+const btnNext=$('#next'),btnBack=$('#back'),a1=$('#a1');
+function val(id){return ($(id).value||'').trim()}
+function canGo(){
+ if(step===1)return val('#w1')&&val('#w2')&&val('#w3');
+ if(step===2)return !!kind;
+ if(step===3)return val('#a1').length>=8;
+ return true;
+}
+function checks(){
+ const t=val('#a1'),c1=/[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|\d|boda|playa|nieta|nieto|hij|cumple|sábado|domingo|viaje|carrera|mamá|papá/.test(t.slice(1))||t.split(/\s+/).length>=7;
+ const c3=t.length>0&&!/\b(no quiero|miedo|morir|enferm|gord)/i.test(t);
+ $('#c1').classList.toggle('ok',!!t&&c1);$('#c2').classList.toggle('ok',t.length>0&&t.length<=140);$('#c3').classList.toggle('ok',c3);
+}
+function render(){
+ $$('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==step);
+ $$('.steps i').forEach((i,n)=>i.classList.toggle('on',n<=step));
+ btnBack.hidden=step===0;
+ $('#nav').hidden=step===4;
+ btnNext.textContent=step===0?'Empezar':step===3?'Ver mi ancla':'Siguiente';
+ btnNext.disabled=!canGo();
+ if(step===3&&kind){const e=EX[kind];$('#exn').textContent=e[0];$('#exs').textContent=e[1];$('#s3t').textContent=e[2];$('#s3p').textContent=e[3];
+   if(!val('#a1')&&kind==='frase'&&val('#w3'))a1.placeholder='Ej. Lo hago '+val('#w3').replace(/^porque\s*/i,'para ').replace(/\.$/,'');
+   checks()}
+ if(step===4){$('#out-a').textContent=val('#a1');$('#out-w').textContent='Mi porqué: '+val('#w3');}
+ const f=$('[data-step="'+step+'"] input,[data-step="'+step+'"] textarea');if(f&&d.open)setTimeout(()=>f.focus(),30);
+}
+btnNext.addEventListener('click',()=>{if(canGo()&&step<4){step++;render()}});
+btnBack.addEventListener('click',()=>{if(step>0){step--;render()}});
+d.addEventListener('input',()=>{btnNext.disabled=!canGo();if(step===3)checks()});
+$$('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;$$('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',x===b));btnNext.disabled=!canGo()}));
+const FB={
+ si:['good','¡Esa es! Guárdala bien: el día que no tengas ganas, 3Gly te la va a poner enfrente. Recuerda que puedes cambiarla cuando quieras.'],
+ medio:['','Vas muy cerca. Prueba agregarle un detalle: un nombre, una fecha o un lugar. “Mi hija” mueve; “Ana en su graduación de 2030” mueve más. Puedes regresar y ajustarla.'],
+ no:['','Está bien, a muchos les pasa la primera vez. Regresa al paso 1 y responde la tercera pregunta sin pensarla tanto, como si se lo contaras a un amigo. Ahí suele estar.']
+};
+$$('[data-feel]').forEach(b=>b.addEventListener('click',()=>{feel=b.dataset.feel;$$('[data-feel]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const f=$('#fb');f.hidden=false;f.className='fb '+FB[feel][0];f.textContent=FB[feel][1];
+ $('#fin').hidden=false;
+ const back=$('#nav');if(feel!=='si'){back.hidden=false;btnNext.hidden=true;btnBack.textContent='Ajustar mi ancla';}else{back.hidden=true;}
+ try{localStorage.setItem('ancla-3gly',JSON.stringify({a:val('#a1'),w:val('#w3')}))}catch(e){}
+}));
+btnBack.addEventListener('click',()=>{if(step<4){btnNext.hidden=false;btnBack.textContent='Atrás';}});
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(val('#a1'));b.textContent='¡Copiada!'}catch(err){b.textContent='Selecciónala y cópiala'}setTimeout(()=>b.textContent='Copiar mi ancla',2200)});
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+document.querySelectorAll('[data-open-ancla]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();step=0;feel='';$('#fb').hidden=true;$('#fin').hidden=true;btnNext.hidden=false;btnBack.textContent='Atrás';$$('[data-feel]').forEach(x=>x.setAttribute('aria-pressed','false'));render();d.showModal()}));
+render();
+}
+}
+</script>
 </body>
 </html>
